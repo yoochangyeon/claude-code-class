@@ -1,0 +1,90 @@
+/* TRIS 발표 틀 · 1920×1080 무대를 화면에 맞춰 줄인다. 톤은 body 의 mood-product(어두운 사진) · mood-teach(밝은 교육) · mood-report(흰 보고) */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+:root{--red:#ED1B24;--ink:#111114;--steel:#A8A9AD;--mist:#F2F2F4;--line:#D9D9DC;--paper:#FFFFFF;--bg:var(--paper);--fg:var(--ink);--sub:#5E5E66;--panel:var(--mist)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--fg);word-break:keep-all;-webkit-font-smoothing:antialiased}
+.mood-product{--bg:#0E0E11;--fg:#FFFFFF;--sub:#B9B9C0;--panel:#1B1B20;--line:#34343B}
+.mood-teach{--bg:#FAFAFB;--panel:#FFFFFF}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+.s{position:absolute;inset:0;padding:120px 130px 110px;display:none;flex-direction:column;justify-content:center;gap:36px}
+.s.on{display:flex}
+.s.on>*{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.s.on>:nth-child(2){animation-delay:.08s}.s.on>:nth-child(3){animation-delay:.16s}.s.on>:nth-child(4){animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+h1{font-size:112px;line-height:1.14;font-weight:800;letter-spacing:-.03em}
+h2{font-size:76px;line-height:1.2;font-weight:800;letter-spacing:-.025em}
+h3{font-size:44px;font-weight:700;letter-spacing:-.01em}
+p,li{font-size:40px;line-height:1.5;color:var(--sub)}
+b,strong{color:var(--fg);font-weight:700}
+em{font-style:normal;color:var(--red)}
+.tag{font-size:30px;font-weight:700;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+.note{font-size:26px;color:var(--sub)}
+.r{opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}.r.in{opacity:1;transform:none}
+/* 로고 · 쪽 번호 · 진행 튜브 */
+#logo{position:absolute;right:64px;top:40px;height:84px;z-index:5;background:#fff;padding:10px 20px;border-radius:14px}
+#no{position:absolute;right:70px;bottom:40px;font-size:22px;font-weight:600;color:var(--sub);z-index:5;font-variant-numeric:tabular-nums}
+#tube{position:absolute;left:130px;right:200px;bottom:48px;height:8px;border-radius:4px;background:var(--line);z-index:5;overflow:hidden}
+#tube i{display:block;height:100%;width:0;background:var(--red);border-radius:4px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+/* 튜브 단면 고리: 번호 · 순서 · 강조에 쓴다 */
+.ring{flex:none;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:14px solid var(--steel);font-size:34px;font-weight:800;color:var(--fg);background:var(--bg)}
+.ring.red{border-color:var(--red)}
+/* 표지 */
+.cover{justify-content:flex-end;padding-bottom:170px;gap:28px}
+.cover h1{max-width:1300px}
+.cover .who{font-size:36px;color:var(--sub);font-weight:600}
+.cover .bg,.photo .bg{position:absolute;inset:0;background:center/cover no-repeat;animation:none!important}
+.cover .bg::after,.photo .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.88) 0%,rgba(8,8,10,.55) 55%,rgba(8,8,10,.15) 100%)}
+.cover.has-bg,.photo{color:#fff;--fg:#fff;--sub:#D8D8DE}
+.cover.has-bg>:not(.bg),.photo>:not(.bg){position:relative}
+.cover .rings{position:absolute;right:-140px;top:50%;width:760px;height:760px;margin-top:-380px;border-radius:50%;border:90px solid var(--steel);opacity:.9;animation:spin 1.4s cubic-bezier(.2,.7,.2,1) both!important}
+.cover .rings::after{content:"";position:absolute;inset:60px;border-radius:50%;border:26px solid var(--red)}
+@keyframes spin{from{opacity:0;transform:translateX(260px) rotate(60deg)}}
+/* 마디 전환 */
+.section{flex-direction:row;align-items:center;gap:70px;justify-content:flex-start}
+.section .ring{width:260px;height:260px;border-width:38px;font-size:96px}
+.section h2{font-size:92px}
+/* 큰 문장 */
+.say h2{font-size:92px;max-width:1500px;line-height:1.24}
+/* 사진과 글 */
+.split{display:none;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.split.on{display:grid}
+.split.wide{grid-template-columns:1.25fr 1fr}
+.split img,.figure img{width:100%;height:auto;max-height:780px;object-fit:cover;border-radius:22px}
+.split .txt{display:flex;flex-direction:column;gap:30px}
+.mood-report .split img,.mood-report .figure img{border-radius:6px}
+/* 전면 사진 */
+.photo{justify-content:flex-end;padding-bottom:170px}
+.photo h2{font-size:84px;max-width:1300px}
+/* 순서: 튜브 선 위의 고리 */
+.steps .row{display:flex;gap:40px;position:relative;margin-top:24px}
+.steps .row::before{content:"";position:absolute;left:48px;right:48px;top:42px;height:12px;background:var(--line);border-radius:6px}
+.steps .row>div{flex:1;display:flex;flex-direction:column;gap:22px;position:relative}
+.steps .row p{font-size:33px}
+/* 숫자 */
+.stat .nums{display:flex;gap:90px;margin-top:20px}
+.stat .nums>div{display:flex;flex-direction:column;gap:16px;border-top:8px solid var(--red);padding-top:26px;flex:1}
+.stat .n{font-size:128px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--fg);font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.38em;font-weight:700;margin-left:8px;letter-spacing:0}
+/* 비교 */
+.compare .cols{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:16px}
+.compare .cols>div{background:var(--panel);border:2px solid var(--line);border-radius:26px;padding:50px 54px;display:flex;flex-direction:column;gap:20px}
+.compare .cols>div.hot{border-color:var(--red);border-width:4px}
+.mood-report .compare .cols>div{border-radius:6px}
+/* 그림 한 장 */
+.figure{align-items:flex-start}
+.figure img{max-height:560px;width:auto;max-width:100%;object-fit:contain;background:#fff;padding:20px}
+/* 표(보고 톤) */
+table{border-collapse:collapse;width:100%;font-size:38px}
+th,td{text-align:left;padding:20px 24px;border-bottom:2px solid var(--line)}
+th{font-size:28px;letter-spacing:.06em;color:var(--sub);font-weight:700;border-bottom:4px solid var(--fg)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--fg)}
+/* 목록 대신 쓰는 짧은 줄 */
+.rows{display:flex;flex-direction:column;gap:22px}
+.rows>div{display:flex;gap:28px;align-items:center}
+.rows .ring{width:64px;height:64px;border-width:10px;font-size:24px}
+/* 마지막 장 · 출처 */
+.end h2{font-size:92px;line-height:1.24}
+.src{position:absolute;left:130px;bottom:90px;font-size:24px;color:var(--sub);line-height:1.6}
+.src a{color:inherit}
+@media print{html,body{overflow:visible;background:#fff;height:auto}#stage{position:static;transform:none!important;height:auto;overflow:visible}.s{display:flex!important;position:relative;height:1080px;page-break-after:always;background:var(--bg)}.r{opacity:1;transform:none}#tube,#no{display:none}@page{size:1920px 1080px;margin:0}}
