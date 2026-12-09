@@ -7,7 +7,7 @@
       "name": "tris",
       "source": "./plugins/tris",
       "description": "주제를 주면 자료를 찾아 TRIS 모양의 교육용 발표자료(HTML)를 만든다. /tris-slides 주제",
-      "version": "1.0.2"
+      "version": "1.0.3"
     }
   ]
 }

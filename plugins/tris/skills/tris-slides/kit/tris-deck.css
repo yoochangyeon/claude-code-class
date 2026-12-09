@@ -1,6 +1,7 @@
-/* TRIS 발표 틀 · 1920×1080 무대를 화면에 맞춰 줄인다. 톤은 body 의 mood-product(어두운 사진) · mood-teach(밝은 교육) · mood-report(흰 보고) */
+/* TRIS 발표 틀 · 1920×1080 무대를 화면에 맞춰 줄인다. 톤은 body 의 mood-product(어두운 사진) · mood-teach(밝은 교육) · mood-report(흰 보고). 움직임은 tris-deck.js 가 구성 이름을 보고 넣는다 */
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
-:root{--red:#ED1B24;--ink:#111114;--steel:#A8A9AD;--mist:#F2F2F4;--line:#D9D9DC;--paper:#FFFFFF;--bg:var(--paper);--fg:var(--ink);--sub:#5E5E66;--panel:var(--mist)}
+:root{--red:#ED1B24;--ink:#111114;--steel:#A8A9AD;--mist:#F2F2F4;--line:#D9D9DC;--paper:#FFFFFF;--bg:var(--paper);--fg:var(--ink);--sub:#5E5E66;--panel:var(--mist);
+--metal:conic-gradient(from 200deg,#EEEFF1,#85878D 17%,#FAFAFB 33%,#96989E 51%,#E4E5E8 67%,#777980 84%,#EEEFF1);--pipe:linear-gradient(#F6F6F8,#B4B5B9 45%,#7C7E84)}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:#000;overflow:hidden}
 body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--fg);word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -9,64 +10,80 @@ body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun 
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
 .s{position:absolute;inset:0;padding:120px 130px 110px;display:none;flex-direction:column;justify-content:center;gap:36px}
 .s.on{display:flex}
-.s.on>*{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
-.s.on>:nth-child(2){animation-delay:.08s}.s.on>:nth-child(3){animation-delay:.16s}.s.on>:nth-child(4){animation-delay:.24s}
-@keyframes up{from{opacity:0;transform:translateY(26px)}}
 h1{font-size:112px;line-height:1.14;font-weight:800;letter-spacing:-.03em}
 h2{font-size:76px;line-height:1.2;font-weight:800;letter-spacing:-.025em}
 h3{font-size:44px;font-weight:700;letter-spacing:-.01em}
 p,li{font-size:40px;line-height:1.5;color:var(--sub)}
 b,strong{color:var(--fg);font-weight:700}
 em{font-style:normal;color:var(--red)}
-.tag{font-size:30px;font-weight:700;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+/* 꼬리표: 앞에 작은 튜브 단면이 붙는다 */
+.tag{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:700;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+.tag::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;border:7px solid var(--steel)}
 .note{font-size:26px;color:var(--sub)}
-.r{opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}.r.in{opacity:1;transform:none}
+/* 제목은 낱말마다 아래에서 올라온다(js 가 낱말을 .w 로 감싼다) */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .04em .14em 0;margin:-.08em -.04em -.14em 0}
+.w>span{display:inline-block}
+/* 차례로 보여 줄 것: 방향키를 누를 때마다 하나씩 */
+.r{opacity:0}.r.in{opacity:1}
 /* 로고 · 쪽 번호 · 진행 튜브 */
 #logo{position:absolute;right:64px;top:40px;height:84px;z-index:5;background:#fff;padding:10px 20px;border-radius:14px}
 #no{position:absolute;right:70px;bottom:40px;font-size:22px;font-weight:600;color:var(--sub);z-index:5;font-variant-numeric:tabular-nums}
-#tube{position:absolute;left:130px;right:200px;bottom:48px;height:8px;border-radius:4px;background:var(--line);z-index:5;overflow:hidden}
-#tube i{display:block;height:100%;width:0;background:var(--red);border-radius:4px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
-/* 튜브 단면 고리: 번호 · 순서 · 강조에 쓴다 */
-.ring{flex:none;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:14px solid var(--steel);font-size:34px;font-weight:800;color:var(--fg);background:var(--bg)}
-.ring.red{border-color:var(--red)}
-/* 표지 */
+#tube{position:absolute;left:130px;right:200px;bottom:46px;height:10px;border-radius:5px;background:var(--line);z-index:5;overflow:hidden}
+#tube i{display:block;height:100%;width:0;background:var(--red);border-radius:5px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+/* 마디 전환: 튜브 속으로 들어갔다 나온다 */
+#iris{position:absolute;left:50%;top:50%;width:2400px;height:2400px;transform:translate(-50%,-50%);border-radius:50%;z-index:20;display:none;pointer-events:none;box-shadow:0 0 0 2600px var(--ink),inset 0 0 0 38px var(--steel),inset 0 0 0 50px var(--red)}
+#iris.on{display:block}
+/* 튜브 단면 고리: 번호 · 순서 · 강조에 쓴다. red 는 안쪽에 빨간 띠가 생긴다 */
+.ring{--w:14px;flex:none;position:relative;isolation:isolate;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--metal);font-size:34px;font-weight:800;color:var(--fg)}
+.ring::before{content:"";position:absolute;inset:var(--w);border-radius:50%;background:var(--bg);z-index:-1}
+.ring.red::before{box-shadow:0 0 0 calc(var(--w)*.5) var(--red)}
+/* 표지: 사진 전면(has-bg) 또는 큰 튜브 단면(rings, --ph 에 사진을 주면 단면 안에 사진이 보인다) */
 .cover{justify-content:flex-end;padding-bottom:170px;gap:28px}
 .cover h1{max-width:1300px}
+.cover:not(.has-bg) h1,.cover:not(.has-bg) .who{max-width:1080px}
 .cover .who{font-size:36px;color:var(--sub);font-weight:600}
-.cover .bg,.photo .bg{position:absolute;inset:0;background:center/cover no-repeat;animation:none!important}
-.cover .bg::after,.photo .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.88) 0%,rgba(8,8,10,.55) 55%,rgba(8,8,10,.15) 100%)}
+.cover .bg,.photo .bg{position:absolute;inset:0;background:center/cover no-repeat}
+.cover .bg::after,.photo .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.9) 0%,rgba(8,8,10,.58) 55%,rgba(8,8,10,.18) 100%)}
 .cover.has-bg,.photo{color:#fff;--fg:#fff;--sub:#D8D8DE}
 .cover.has-bg>:not(.bg),.photo>:not(.bg){position:relative}
-.cover .rings{position:absolute;right:-140px;top:50%;width:760px;height:760px;margin-top:-380px;border-radius:50%;border:90px solid var(--steel);opacity:.9;animation:spin 1.4s cubic-bezier(.2,.7,.2,1) both!important}
-.cover .rings::after{content:"";position:absolute;inset:60px;border-radius:50%;border:26px solid var(--red)}
-@keyframes spin{from{opacity:0;transform:translateX(260px) rotate(60deg)}}
+.cover .rings{position:absolute;right:-110px;top:50%;width:780px;height:780px;margin-top:-390px}
+.cover .rings::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--metal)}
+.cover .rings::before{content:"";position:absolute;inset:92px;border-radius:50%;z-index:1;background:var(--ph,none) center/cover no-repeat,var(--bg);box-shadow:0 0 0 24px var(--red),inset 0 0 70px rgba(0,0,0,.28)}
 /* 마디 전환 */
 .section{flex-direction:row;align-items:center;gap:70px;justify-content:flex-start}
-.section .ring{width:260px;height:260px;border-width:38px;font-size:96px}
+.section .ring{--w:38px;width:260px;height:260px;font-size:96px}
 .section h2{font-size:92px}
-/* 큰 문장 */
-.say h2{font-size:92px;max-width:1500px;line-height:1.24}
+/* 큰 문장: 강조한 곳에 빨간 줄이 그어진다 */
+.say h2,.end h2{font-size:92px;max-width:1500px;line-height:1.24}
+.say em,.end em{background:linear-gradient(var(--red),var(--red)) 0 100%/100% 8px no-repeat;padding-bottom:.06em}
 /* 사진과 글 */
 .split{display:none;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .split.on{display:grid}
 .split.wide{grid-template-columns:1.25fr 1fr}
 .split img,.figure img{width:100%;height:auto;max-height:780px;object-fit:cover;border-radius:22px}
 .split .txt{display:flex;flex-direction:column;gap:30px}
-.mood-report .split img,.mood-report .figure img{border-radius:6px}
+.mood-report .split img,.mood-report .figure img,.mood-report .shots img{border-radius:6px}
 /* 전면 사진 */
 .photo{justify-content:flex-end;padding-bottom:170px}
 .photo h2{font-size:84px;max-width:1300px}
-/* 순서: 튜브 선 위의 고리 */
+/* 사진 셋 */
+.shots .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:8px}
+.shots figure{display:flex;flex-direction:column;gap:18px}
+.shots img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+.shots figcaption{font-size:32px;line-height:1.4;color:var(--sub)}
+.shots figcaption b{display:block;font-size:38px}
+/* 순서: 튜브 위의 고리 */
 .steps .row{display:flex;gap:40px;position:relative;margin-top:24px}
-.steps .row::before{content:"";position:absolute;left:48px;right:48px;top:42px;height:12px;background:var(--line);border-radius:6px}
+.steps .row::before{content:"";position:absolute;left:48px;right:48px;top:40px;height:16px;background:var(--pipe);border-radius:8px;transform-origin:0 50%}
 .steps .row>div{flex:1;display:flex;flex-direction:column;gap:22px;position:relative}
 .steps .row p{font-size:33px}
-/* 숫자 */
+/* 숫자: 0 에서 세어 올라간다 */
 .stat .nums{display:flex;gap:90px;margin-top:20px}
-.stat .nums>div{display:flex;flex-direction:column;gap:16px;border-top:8px solid var(--red);padding-top:26px;flex:1}
-.stat .n{font-size:128px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--fg);font-variant-numeric:tabular-nums}
+.stat .nums>div{position:relative;display:flex;flex-direction:column;gap:16px;padding-top:34px;flex:1}
+.stat .nums>div::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:4px;background:var(--red);transform-origin:0 50%}
+.stat .n{font-size:128px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat .n small{font-size:.38em;font-weight:700;margin-left:8px;letter-spacing:0}
-/* 비교 */
+/* 비교: 강조할 쪽에 hot */
 .compare .cols{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:16px}
 .compare .cols>div{background:var(--panel);border:2px solid var(--line);border-radius:26px;padding:50px 54px;display:flex;flex-direction:column;gap:20px}
 .compare .cols>div.hot{border-color:var(--red);border-width:4px}
@@ -82,9 +99,8 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:
 /* 목록 대신 쓰는 짧은 줄 */
 .rows{display:flex;flex-direction:column;gap:22px}
 .rows>div{display:flex;gap:28px;align-items:center}
-.rows .ring{width:64px;height:64px;border-width:10px;font-size:24px}
+.rows .ring{--w:10px;width:64px;height:64px;font-size:24px}
 /* 마지막 장 · 출처 */
-.end h2{font-size:92px;line-height:1.24}
 .src{position:absolute;left:130px;bottom:90px;font-size:24px;color:var(--sub);line-height:1.6}
 .src a{color:inherit}
-@media print{html,body{overflow:visible;background:#fff;height:auto}#stage{position:static;transform:none!important;height:auto;overflow:visible}.s{display:flex!important;position:relative;height:1080px;page-break-after:always;background:var(--bg)}.r{opacity:1;transform:none}#tube,#no{display:none}@page{size:1920px 1080px;margin:0}}
+@media print{html,body{overflow:visible;background:#fff;height:auto}#stage{position:static;transform:none!important;height:auto;overflow:visible}.s{display:flex!important;position:relative;height:1080px;page-break-after:always;background:var(--bg)}.split{display:grid!important}.r{opacity:1}#tube,#no,#iris{display:none!important}@page{size:1920px 1080px;margin:0}}
