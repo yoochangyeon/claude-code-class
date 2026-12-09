@@ -1,7 +1,7 @@
 <!-- tris-slides 구성 모음. 장 하나는 <section class="s 구성이름">. A = https://tris-assets.changyeon.dev
      움직임은 틀이 구성 이름을 보고 넣는다(괄호 안). 애니메이션 코드를 따로 쓰지 않는다 -->
 
-<!-- 표지 ① 큰 튜브 단면 안에 사진 (단면이 굴러 들어오고 제목이 낱말마다 올라온다) · 밝은 톤의 기본 -->
+<!-- 표지 ① 큰 3D 튜브의 구멍 속에 사진 (튜브가 비스듬히 밀려 들어와 떠 있고 제목이 낱말마다 올라온다) · 밝은 톤의 기본 -->
 <section class="s cover"><div class="rings" style="--ph:url(A/photos/tubes-bundle.jpg)"></div>
 <span class="tag">신입 교육 · 15분</span><h1>제목 두 줄까지</h1><p class="who">한 줄 설명</p></section>
 
@@ -9,17 +9,17 @@
 <section class="s cover has-bg"><div class="bg" style="background-image:url(A/photos/coil-on-reel.jpg)"></div>
 <span class="tag">TRIS · 제품 소개</span><h1>제목 두 줄까지</h1><p class="who">누구에게 · 몇 분</p></section>
 
-<!-- 마디 전환 (튜브 속으로 들어갔다 나오고, 번호 고리가 자리 잡는다) -->
+<!-- 마디 전환 (튜브 속으로 들어갔다 나오고, 번호 고리가 돌아서 자리 잡고, 아래로 긴 3D 관이 뽑혀 나온다. 관은 틀이 넣는다) -->
 <section class="s section"><span class="ring red">02</span><h2>마디 이름을 문장으로</h2></section>
 
-<!-- 큰 문장 또는 질문 (강조한 곳에 빨간 줄이 그어진다) -->
+<!-- 큰 문장 또는 질문 (강조한 곳에 빨간 줄이 그어지고, 오른쪽 아래에 3D 튜브 묶음이 하나씩 쌓인다. 묶음은 틀이 넣는다) -->
 <section class="s say"><span class="tag">먼저 질문</span><h2>큰 문장에서 <em>강조 한 곳</em>만 빨강</h2><p class="r">받쳐 주는 한두 문장</p></section>
 
-<!-- 사진과 글 (사진이 가림막 걷히듯 나온다. 사진을 오른쪽에 두려면 순서를 바꾼다. 사진을 넓게 쓰려면 split wide) -->
+<!-- 사진과 글 (사진이 기울었다 펴지며 가림막 걷히듯 나온다. 사진을 오른쪽에 두려면 순서를 바꾼다. 넓게 쓰려면 split wide. 맞는 사진이 없으면 img 자리에 <i class="t3d" data-t="bundle"></i> · tube(긴 관) · coil(코일)) -->
 <section class="s split"><img src="A/photos/tubes-bundle.jpg" alt="사진 설명">
 <div class="txt"><span class="tag">꼬리표</span><h2>제목 문장</h2><p>설명 <b>굵게</b></p><p class="r">이어지는 문장</p></div></section>
 
-<!-- 전면 사진 (사진이 천천히 다가온다) -->
+<!-- 전면 사진 (튜브 단면처럼 동그랗게 열리고 사진이 천천히 다가온다) -->
 <section class="s photo"><div class="bg" style="background-image:url(A/photos/market-semiconductor.jpg)"></div>
 <span class="tag">꼬리표</span><h2>제목 두 줄까지</h2><p>한 문장</p></section>
 
@@ -27,15 +27,15 @@
 <section class="s shots"><span class="tag">꼬리표</span><h2>제목 문장</h2>
 <div class="grid"><figure><img src="A/photos/market-semiconductor.jpg" alt="사진 설명"><figcaption><b>이름</b>한 줄</figcaption></figure><figure><img src="A/photos/market-hydrogen.jpg" alt="사진 설명"><figcaption><b>이름</b>한 줄</figcaption></figure><figure><img src="A/photos/market-nuclear.jpg" alt="사진 설명"><figcaption><b>이름</b>한 줄</figcaption></figure></div></section>
 
-<!-- 순서나 갈래(셋에서 다섯) (튜브가 뻗고 고리가 하나씩 튀어나온다) -->
+<!-- 순서나 갈래(셋에서 다섯) (관이 뻗고 고리가 뒤집히며 나온다. 관 속으로 빨간 빛이 계속 흐른다) -->
 <section class="s steps"><span class="tag">꼬리표</span><h2>제목 문장</h2>
 <div class="row"><div><span class="ring red">1</span><h3>이름</h3><p>한 줄</p></div><div class="r"><span class="ring">2</span><h3>이름</h3><p>한 줄</p></div><div class="r"><span class="ring">3</span><h3>이름</h3><p>한 줄</p></div></div></section>
 
-<!-- 숫자(둘이나 셋) (0 에서 세어 올라간다. 숫자는 .n 맨 앞에, 단위는 small 안에) -->
+<!-- 숫자(둘이나 셋) (튀어오르며 0 에서 세어 올라간다. 숫자는 .n 맨 앞에, 단위는 small 안에) -->
 <section class="s stat"><span class="tag">꼬리표</span><h2>제목 문장</h2>
 <div class="nums"><div><span class="n">15<small>μinch 이하</small></span><p>무엇의 숫자인지</p></div><div class="r"><span class="n">250,000<small>m</small></span><p>무엇의 숫자인지</p></div></div></section>
 
-<!-- 비교(둘) (양쪽에서 들어오고, 강조한 hot 쪽이 한 번 빛난다) -->
+<!-- 비교(둘) (두꺼운 판 두 장이 뒤집혀 들어와 마주 보고, 강조한 hot 쪽이 앞으로 나와 떠 있다. 가운데 VS 고리는 틀이 넣는다) -->
 <section class="s compare"><span class="tag">비교</span><h2>제목 문장</h2>
 <div class="cols"><div><h3>이쪽</h3><p>한 문장</p><p>한 문장</p></div><div class="hot r"><h3>저쪽</h3><p>한 문장</p><p>한 문장</p></div></div></section>
 
@@ -47,10 +47,20 @@
 <!-- 그림 한 장(공정도 · 도표) (위에서 아래로 드러난다) -->
 <section class="s figure"><span class="tag">꼬리표</span><h2>제목 문장</h2><img src="A/diagrams/process-straight.png" alt="그림 설명"><p class="note">그림 이름 · 출처</p></section>
 
+<!-- 직접 그리는 그림: 사진으로 안 되는 것(단면 · 구조 · 원리)만 SVG 로 그린다. 납작한 단색으로 칠하지 않고 틀의 금속 채움을 쓴다 (조각이 차례로 나타난다. r 을 붙인 조각은 방향키로)
+     fill="url(#t-pipe)" 가로로 누운 관 · url(#t-pipe-h) 세로로 선 관 · url(#t-face) 잘린 면 · url(#t-red) 빨간 강조 · url(#t-bore) 관 속 · 바닥 그림자는 filter="url(#t-blur)" -->
+<section class="s figure"><span class="tag">꼬리표</span><h2>제목 문장</h2>
+<svg class="draw" viewBox="0 0 1200 400">
+<ellipse cx="600" cy="372" rx="540" ry="14" opacity=".28" filter="url(#t-blur)"/>
+<rect x="60" y="140" width="1040" height="150" rx="20" fill="url(#t-pipe)"/>
+<ellipse cx="1100" cy="215" rx="42" ry="75" fill="url(#t-face)"/><ellipse cx="1100" cy="215" rx="31" ry="57" fill="url(#t-bore)"/>
+<g class="r"><circle cx="440" cy="215" r="30" fill="url(#t-red)"/><text x="440" y="100" text-anchor="middle" font-size="36">가리키는 곳의 이름</text></g>
+</svg></section>
+
 <!-- 표(보고 톤에서만, 네 줄까지) (줄마다 차례로 나온다) -->
 <section class="s"><span class="tag">꼬리표</span><h2>제목 문장</h2>
 <table><tr><th>항목</th><th>전</th><th>후</th></tr><tr><td>이름</td><td class="num">40분</td><td class="num">20분</td></tr></table></section>
 
-<!-- 마지막 장: 정리 한 문장과 출처 (강조한 곳에 빨간 줄이 그어진다) -->
+<!-- 마지막 장: 정리 한 문장과 출처 (강조한 곳에 빨간 줄이 그어지고, 오른쪽에 3D 코일이 감겨 내려온다. 코일은 틀이 넣는다) -->
 <section class="s end"><span class="tag">정리</span><h2>기억할 한 문장.<br><em>강조 한 곳.</em></h2>
 <p class="src">출처: 사이트 이름 (주소, 확인한 날짜)</p></section>
