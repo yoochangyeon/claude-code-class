@@ -65,7 +65,7 @@
   function show(n,back){n=Math.max(0,Math.min(S.length-1,n));if(n===i)return;
     var a=S[i],b=S[n],fwd=n>i;done();i=n;
     $(b,'.r').forEach(function(e){e.classList.toggle('in',!!back||ALL);});$(b,'.n').forEach(function(e){count(e,1);});
-    no.textContent=(i+1)+' / '+S.length;tube.firstChild.style.width=(S.length>1?i/(S.length-1)*100:100)+'%';
+    stage.classList.toggle('dark',b.matches('.has-bg,.photo'));no.textContent=(i+1)+' / '+S.length;tube.firstChild.style.width=(S.length>1?i/(S.length-1)*100:100)+'%';
     history.replaceState(null,'',location.pathname+location.search+'#'+(i+1));
     function swap(){a&&a.classList.remove('on');b.classList.add('on');fitS(b);}
     if(STILL||!a){swap();STILL||enter(b,150);return;}

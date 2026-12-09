@@ -36,6 +36,8 @@ argument-hint: "주제 (예: 수소 충전소 배관은 왜 고압을 견뎌야 
 ### 트리스로 보이게
 
 - **표지는 사진으로 연다.** 밝은 톤(교육 · 보고)은 큰 튜브 단면 안에 사진(`cover` + `rings` 에 `--ph`), 어두운 톤(제품 소개)은 사진 전면(`cover has-bg`).
+- **흰 바탕을 그대로 두지 않는다.** 뼈대의 `<body>` 에 있는 `--tex` 사진이 모든 장 바탕에 옅게 깔린다. 기본은 `tubes-closeup.jpg` 이고, 무늬가 고른 다른 사진(`coil-closeup.jpg` · `tubes-bundle.jpg`)으로 바꿔도 된다.
+- **글만 있는 장 한두 장은 사진 위에 올린다.** `say` · `stat` · `steps` · `end` 에 `has-bg` 와 `.bg` 사진을 더하면 사진이 어둡게 깔리고 글이 흰색이 된다. 연속한 두 장에는 쓰지 않는다.
 - **세 장에 한 장은 사진이나 공정도가 있는 장이다**(10장이면 넷 이상: `split` · `photo` · `shots` · `figure`). 그 가운데 한 장은 전면 사진 `photo` 로 쓴다. 보고 톤은 표지와 한 장이면 된다.
 - 사진은 주제에 가장 가까운 것을 고른다. 꼭 맞는 사진이 없는 장에는 제품이나 공장 사진을 쓰되, 사진 설명(`alt`)과 그 장의 글은 사진에 실제로 있는 것만 말한다.
 - 사진과 로고는 `llms.txt` 의 주소 그대로 쓴다. 그림을 새로 만들어 내지 않는다. 로고는 뼈대에 있는 한 번으로 충분하다.
@@ -49,7 +51,7 @@ argument-hint: "주제 (예: 수소 충전소 배관은 왜 고압을 견뎌야 
 |---|---|---|
 | 제목 | `cover` | 튜브 단면이 굴러 들어오고 제목이 낱말마다 올라온다 |
 | 질문 · 한 문장 | `say` · `end` | 강조한 곳에 빨간 줄이 그어진다 |
-| 실물 · 현장 | `split` · `photo` · `shots` | 사진이 가림막 걷히듯 나오고 천천히 다가온다 |
+| 실물 · 현장 | `split` · `photo` · `shots` · `has-bg` | 사진이 가림막 걷히듯 나오고 천천히 다가온다 |
 | 차례 · 갈래 | `steps` | 튜브가 뻗고 고리가 하나씩 튀어나온다 |
 | 크기 · 양 | `stat` | 숫자가 0에서 세어 올라간다 |
 | 차이 · 전과 후 | `compare` | 양쪽에서 들어오고 강조한 쪽이 빛난다 |
@@ -80,7 +82,7 @@ argument-hint: "주제 (예: 수소 충전소 배관은 왜 고압을 견뎌야 
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>제목</title>
 <style>/* kit/tris-deck.css 내용 전체 */</style></head>
-<body class="mood-teach"><div id="stage">
+<body class="mood-teach" style="--tex:url(https://tris-assets.changyeon.dev/photos/tubes-closeup.jpg)"><div id="stage">
 <img id="logo" src="https://tris-assets.changyeon.dev/logo/tris-logo.png" alt="TRIS">
 <!-- 여기에 <section class="s ..."> 장들 -->
 </div>
